@@ -1,0 +1,8 @@
+{
+  "name": "faisca-cidade-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor online do jogo Faísca: Cidade",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=16" }
+}

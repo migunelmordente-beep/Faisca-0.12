@@ -1,0 +1,82 @@
+FAÍSCA: CIDADE — VERSÃO ONLINE (INTERNET)
+==========================================
+
+O que tem aqui
+--------------
+  server.js     servidor do jogo (Node.js, sem instalar nada)
+  index.html    o jogo, já ligado ao servidor
+  package.json  usado pelas hospedagens para ligar o servidor
+
+Salas, PVP e PVE
+----------------
+No botão "🌐 Online" você cria ou entra em salas:
+- Criar sala: o dono escolhe o NOME, o NÚMERO DE JOGADORES (2 a 8) e o
+  MODO: PVE (cooperativo, sem dano entre jogadores) ou PVP (socos, raios
+  e tiros machucam os outros jogadores).
+- Quem cria é o dono da sala. Se o dono fechar a sala ou sair, a sala
+  acaba para todos.
+- Tempo lento forçado: quando um jogador liga o tempo lento, o tempo
+  lento dos OUTROS jogadores da sala é ativado à força, na porcentagem de
+  quem ligou (o nível de Lentidão deles não muda). Se um deles ligar o
+  próprio tempo lento enquanto o forçado está ativo, vale a porcentagem
+  mais próxima de 0% (ou igual, se forem iguais). Quem recebe o forçado
+  também é limitado pela própria velocidade: quanto mais perto de 0% o
+  tempo lento, mais velocidade é preciso ter para se mover normalmente
+  (com pouca velocidade o jogador fica quase parado).
+- Efeitos compartilhados: rastros, imagens (fantasmas), raios de
+  super velocidade, raio lançado, tiros da pistola, Spin Dash/explosões e
+  anéis de impacto de cada jogador aparecem para todos na mesma sala e no
+  mesmo mapa.
+- Skins: cada jogador vê a skin escolhida pelos outros.
+- Mundo compartilhado: o DONO da sala controla os inimigos, os crimes e a
+  missão; os outros jogadores veem os mesmos inimigos/missões e podem
+  atacá-los, e os inimigos atacam o jogador mais perto. Quem não é dono
+  também avança a missão falando com o contato. Kills, crimes resolvidos e
+  vilões derrotados rendem XP/dinheiro para todos. Carros e pedestres
+  continuam sendo de cada um. Ao sair da sala, o jogador volta ao próprio
+  mundo.
+- No PVP, o dano é validado pelo servidor: só vale dentro da sala, de
+  perto e no mesmo mapa.
+
+Como funciona
+-------------
+O servidor entrega o jogo e conecta os jogadores. Quem abre o endereço do
+servidor no navegador entra no jogo e, pelo botão "🌐 Online", cria ou
+entra em uma sala (até 8 jogadores), vê os outros andando pela cidade e
+conversa pelo chat. Não precisa de login nem de conta.
+
+Para os outros jogarem pela internet, o servidor precisa estar num
+endereço público. Duas formas:
+
+A) Em uma hospedagem que rode Node.js (qualquer uma serve: Render,
+   Railway, Fly.io, um VPS...)
+   1. Envie esta pasta inteira para a hospedagem.
+   2. Comando de início:  node server.js   (ou: npm start)
+      A hospedagem define a porta pela variável PORT; o servidor já usa.
+   3. A hospedagem mostra um endereço https://... — é esse endereço que
+      você manda para as pessoas. O jogo conecta sozinho (wss://).
+   Observação: planos gratuitos costumam "dormir" quando ficam sem uso e
+   levam alguns segundos para acordar no primeiro acesso.
+
+B) No seu próprio computador (teste, ou amigos na mesma rede)
+   1. Instale o Node.js (versão 16 ou mais nova): https://nodejs.org
+   2. Nesta pasta, rode:  node server.js
+   3. Abra http://localhost:3000. Outros aparelhos da mesma rede abrem o
+      endereço "Na sua rede" que o terminal mostra.
+
+Importante
+----------
+- Quem tem só o arquivo index.html NÃO entra no servidor: o jogo roda
+  sozinho. É preciso abrir o endereço do servidor (ou digitar o endereço
+  dele no painel "🌐 Online" e tocar em Conectar).
+- O servidor é aberto: qualquer pessoa com o endereço entra e pode
+  conversar no chat, e não há moderação. Compartilhe só com quem confia.
+- Já há limites básicos (8 jogadores por sala, 40 salas, 8 conexões por
+  endereço, mensagens limitadas e filtradas), mas ele não substitui
+  uma proteção própria se for ficar exposto por muito tempo.
+- São compartilhados posição, direção, apelido, chat e os efeitos visuais acima. Cada pessoa
+  tem o próprio dinheiro, nível e skins (salvos no navegador dela); os
+  inimigos e missões dentro de uma sala vêm do dono.
+- Os outros jogadores aparecem como figuras coloridas genéricas.
+
+Para desligar (no seu computador): Ctrl+C no terminal.
